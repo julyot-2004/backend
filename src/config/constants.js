@@ -1,0 +1,155 @@
+// src/config/constants.js
+
+// ═══════════════════════════════════════════════════════════════
+// ROLES
+// ═══════════════════════════════════════════════════════════════
+export const ROLES = {
+  ADMIN: 'ADMIN',
+  VERIFIER: 'VERIFIER',
+}
+
+// ═══════════════════════════════════════════════════════════════
+// USER STATUS
+// ═══════════════════════════════════════════════════════════════
+export const USER_STATUS = {
+  ACTIVE: 'ACTIVE',
+  INACTIVE: 'INACTIVE',
+  SUSPENDED: 'SUSPENDED',
+}
+
+// ═══════════════════════════════════════════════════════════════
+// ATTESTATION STATUS
+// ═══════════════════════════════════════════════════════════════
+export const ATTESTATION_STATUS = {
+  DRAFT: 'DRAFT',
+  VALIDATED: 'VALIDATED',
+  SIGNED: 'SIGNED',
+  DELIVERED: 'DELIVERED',
+  ACTIVE: 'ACTIVE',
+  ARCHIVED: 'ARCHIVED',
+  REVOKED: 'REVOKED',
+}
+
+// ═══════════════════════════════════════════════════════════════
+// NOTIFICATION TYPE
+// ═══════════════════════════════════════════════════════════════
+export const NOTIFICATION_TYPE = {
+  ATTESTATION_CREATED: 'ATTESTATION_CREATED',
+  ATTESTATION_VALIDATED: 'ATTESTATION_VALIDATED',
+  ATTESTATION_SIGNED: 'ATTESTATION_SIGNED',
+  ATTESTATION_DELIVERED: 'ATTESTATION_DELIVERED',
+  ATTESTATION_REVOKED: 'ATTESTATION_REVOKED',
+  SECURITY_ALERT: 'SECURITY_ALERT',
+  SYSTEM: 'SYSTEM',
+  USER_CREATED: 'USER_CREATED',
+  STUDENT_IMPORTED: 'STUDENT_IMPORTED',
+}
+
+// ═══════════════════════════════════════════════════════════════
+// AUDIT ACTION
+// ═══════════════════════════════════════════════════════════════
+export const AUDIT_ACTION = {
+  LOGIN: 'LOGIN',
+  LOGOUT: 'LOGOUT',
+  LOGIN_FAILED: 'LOGIN_FAILED',
+  PASSWORD_CHANGED: 'PASSWORD_CHANGED',
+  CREATE_USER: 'CREATE_USER',
+  UPDATE_USER: 'UPDATE_USER',
+  DELETE_USER: 'DELETE_USER',
+  ACTIVATE_USER: 'ACTIVATE_USER',
+  DEACTIVATE_USER: 'DEACTIVATE_USER',
+  CREATE_ROLE: 'CREATE_ROLE',
+  UPDATE_ROLE: 'UPDATE_ROLE',
+  DELETE_ROLE: 'DELETE_ROLE',
+  CREATE_PERMISSION: 'CREATE_PERMISSION',
+  UPDATE_PERMISSION: 'UPDATE_PERMISSION',
+  DELETE_PERMISSION: 'DELETE_PERMISSION',
+  CREATE_STUDENT: 'CREATE_STUDENT',
+  UPDATE_STUDENT: 'UPDATE_STUDENT',
+  DELETE_STUDENT: 'DELETE_STUDENT',
+  IMPORT_STUDENTS: 'IMPORT_STUDENTS',
+  CREATE_ATTESTATION: 'CREATE_ATTESTATION',
+  UPDATE_ATTESTATION: 'UPDATE_ATTESTATION',
+  VALIDATE_ATTESTATION: 'VALIDATE_ATTESTATION',
+  SIGN_ATTESTATION: 'SIGN_ATTESTATION',
+  DELIVER_ATTESTATION: 'DELIVER_ATTESTATION',
+  REVOKE_ATTESTATION: 'REVOKE_ATTESTATION',
+  ARCHIVE_ATTESTATION: 'ARCHIVE_ATTESTATION',
+  GENERATE_PDF: 'GENERATE_PDF',
+  GENERATE_QR: 'GENERATE_QR',
+  DOWNLOAD_PDF: 'DOWNLOAD_PDF',
+  UPLOAD_LOGO: 'UPLOAD_LOGO',
+  DELETE_LOGO: 'DELETE_LOGO',
+  CHANGE_TEMPLATE: 'CHANGE_TEMPLATE',
+  VERIFICATION_ATTEMPT: 'VERIFICATION_ATTEMPT',
+  SECURITY_ACTION: 'SECURITY_ACTION',
+}
+
+// ═══════════════════════════════════════════════════════════════
+// SECURITY EVENT TYPE
+// ═══════════════════════════════════════════════════════════════
+export const SECURITY_EVENT_TYPE = {
+  FAILED_LOGIN: 'FAILED_LOGIN',
+  MULTIPLE_FAILED_LOGINS: 'MULTIPLE_FAILED_LOGINS',
+  EXCESSIVE_VERIFICATIONS: 'EXCESSIVE_VERIFICATIONS',
+  SUSPICIOUS_ACTIVITY: 'SUSPICIOUS_ACTIVITY',
+  UNAUTHORIZED_ACCESS: 'UNAUTHORIZED_ACCESS',
+  INVALID_SIGNATURE: 'INVALID_SIGNATURE',
+  INVALID_ATTESTATION: 'INVALID_ATTESTATION',
+  RATE_LIMIT_EXCEEDED: 'RATE_LIMIT_EXCEEDED',
+  ACCOUNT_LOCKED: 'ACCOUNT_LOCKED',
+}
+
+// ═══════════════════════════════════════════════════════════════
+// ⭐ AUDIT ACTION GROUPS — VAOVAO (pour filtrage par catégorie)
+// ═══════════════════════════════════════════════════════════════
+export const ACTION_GROUPS = {
+  auth: ['LOGIN', 'LOGOUT', 'LOGIN_FAILED', 'PASSWORD_CHANGED'],
+
+  user: [
+    'CREATE_USER',
+    'UPDATE_USER',
+    'DELETE_USER',
+    'ACTIVATE_USER',
+    'DEACTIVATE_USER',
+  ],
+
+  role: [
+    'CREATE_ROLE',
+    'UPDATE_ROLE',
+    'DELETE_ROLE',
+    'CREATE_PERMISSION',
+    'UPDATE_PERMISSION',
+    'DELETE_PERMISSION',
+  ],
+
+  student: [
+    'CREATE_STUDENT',
+    'UPDATE_STUDENT',
+    'DELETE_STUDENT',
+    'IMPORT_STUDENTS',
+  ],
+
+  attestation: [
+    'CREATE_ATTESTATION',
+    'UPDATE_ATTESTATION',
+    'VALIDATE_ATTESTATION',
+    'SIGN_ATTESTATION',
+    'DELIVER_ATTESTATION',
+    'REVOKE_ATTESTATION',
+    'ARCHIVE_ATTESTATION',
+  ],
+
+  file: [
+    'GENERATE_PDF',
+    'GENERATE_QR',
+    'DOWNLOAD_PDF',
+    'UPLOAD_LOGO',
+    'DELETE_LOGO',
+    'CHANGE_TEMPLATE',
+  ],
+
+  verification: ['VERIFICATION_ATTEMPT'],
+
+  security: ['SECURITY_ACTION'],
+}
