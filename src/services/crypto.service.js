@@ -23,6 +23,19 @@ export function loadKeys() {
   }
 }
 
+// ⚠️ NOUVEAU: Test pour vérifier si les clés privée et publique vont ensemble
+export function checkKeysMatch() {
+  if (!privateKey && !loadKeys()) return false
+  try {
+    const testMessage = "test-key-pairing"
+    const sig = crypto.sign(null, Buffer.from(testMessage), privateKey)
+    return crypto.verify(null, Buffer.from(testMessage), publicKey, sig)
+  } catch (err) {
+    console.error("Erreur de test des clés:", err)
+    return false
+  }
+}
+
 export function signData(attestation) {
   if (!privateKey && !loadKeys()) {
     throw new Error('Clé privée non disponible')
@@ -68,4 +81,4 @@ export function verifySignature(attestation, signatureBase64) {
   }
 }
 
-export default { loadKeys, signData, verifySignature }
+export default { loadKeys, signData, verifySignature, checkKeysMatch }

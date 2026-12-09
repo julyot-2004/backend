@@ -1,7 +1,7 @@
 import app from './app.js'
 import { env } from './config/env.js'
 import { testConnection, prisma } from './config/database.js'
-import { loadKeys } from './services/crypto.service.js'
+import { loadKeys, checkKeysMatch } from './services/crypto.service.js' // ⚠️ Nampidirina ny checkKeysMatch
 
 async function start() {
   console.log(':Démarrage du serveur...\n')
@@ -15,7 +15,16 @@ async function start() {
   const keysOk = loadKeys()
   if (!keysOk) {
     console.warn('⚠️  Clés Ed25519 non chargées — la signature échouera')
-  } 
+  } else {
+    // 🔥 AMPIO ITY: Hamarino raha mifanaraka ny clé roa ao amin'ny Render
+    const keysMatch = checkKeysMatch()
+    console.log(`🔑 Les clés Ed25519 correspondent-elles ? ${keysMatch ? '✅ OUI' : '❌ NON (MISMATCH)'}`)
+    
+    if (!keysMatch) {
+      console.warn('⚠️  ATTENTION: Ny private key sy public key ao amin\'ny Render dia tsy mifanaraka!')
+      console.warn('⚠️  Mila averina apetraka tsara ao amin\'ny Secret Files ny votoatin\'ny fichiers .pem roa.')
+    }
+  }
 
   const server = app.listen(env.port, () => {
     console.log(`Serveur démarré`)
