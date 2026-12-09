@@ -207,7 +207,7 @@ async function main() {
     console.log(`   ✅ ${t.name}`)
   }
   console.log('')
-  console.log('👤 Création de l\'Admin...')
+  console.log('Création de l\'Admin...')
 
   const adminEmail = 'adminuniversiter@gmail.mg'
   const adminPassword = 'julyot2004'
@@ -251,10 +251,10 @@ async function main() {
     })
   }
 
-  console.log(`   ✅ Admin créé`)
-  console.log(`   📧 Email: ${adminEmail}`)
-  console.log(`   🔑 Password: ${adminPassword}\n`)
-  console.log('👤 Création de l\'Agent de vérification...')
+  console.log(`   Admin créé`)
+  console.log(`   Email: ${adminEmail}`)
+  console.log(`   Password: ${adminPassword}\n`)
+  console.log('   Création de l\'Agent de vérification...')
 
   const verifierEmail = 'verifier@etablissement.mg'
   const verifierPassword = 'verifier123'
@@ -298,9 +298,9 @@ async function main() {
     })
   }
 
-  console.log(`   ✅ Agent de vérification créé`)
-  console.log(`   📧 Email: ${verifierEmail}`)
-  console.log(`   🔑 Password: ${verifierPassword}\n`)
+  console.log(`   Agent de vérification créé`)
+  console.log(`   Email: ${verifierEmail}`)
+  console.log(`   Password: ${verifierPassword}\n`)
   const finalRoles = await prisma.role.findMany({
     include: {
       _count: {
@@ -309,17 +309,14 @@ async function main() {
     },
   })
 
-  console.log('═══════════════════════════════════════════════════════')
-  console.log('📊 RÉSUMÉ')
-  console.log('═══════════════════════════════════════════════════════')
+  console.log('RÉSUMÉ')
   for (const r of finalRoles) {
     console.log(
       `   ${r.label.padEnd(25)} | ${r._count.permissions} permissions | ${r._count.users} utilisateur(s)`
     )
   }
-  console.log('═══════════════════════════════════════════════════════')
-  console.log('✅ SEED TERMINÉ AVEC SUCCÈS')
-  console.log('═══════════════════════════════════════════════════════\n')
+
+  console.log('SEED TERMINÉ AVEC SUCCÈS')
 }
 main()
   .catch((e) => {
