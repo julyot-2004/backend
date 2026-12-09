@@ -1,4 +1,3 @@
-// backend/src/services/crypto.service.js
 import crypto from 'crypto'
 import fs from 'fs'
 import { env } from '../config/env.js'

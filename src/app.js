@@ -30,6 +30,9 @@ import dashboardRoutes from './modules/dashboard/dashboard.routes.js'
 
 const app = express()
 
+// 🔥 CORRECTION 1: Indispensable pour que express-rate-limit fonctionne sur Render
+app.set('trust proxy', 1)
+
 app.use(helmet())
 app.use(cors({ origin: env.corsOrigin, credentials: true }))
 app.use(generalLimiter)

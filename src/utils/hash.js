@@ -1,9 +1,5 @@
-// backend/src/utils/hash.js
 import crypto from 'crypto'
 
-/**
- * Convertit toute valeur en type sûr pour le hachage (évite BigInt, gère les undefined)
- */
 function safeValue(value) {
   if (value === null || value === undefined) return null
   if (value instanceof Date) {
@@ -11,27 +7,19 @@ function safeValue(value) {
     return value.toISOString()
   }
   if (typeof value === 'bigint') return value.toString()
-  if (typeof value === 'number') return value // on garde le number tel quel
+  if (typeof value === 'number') return value
   if (typeof value === 'boolean') return value
   if (typeof value === 'string') return value
   return value
 }
 
-/**
- * Convertit toute date (Date ou String) en format ISO strict (UTC)
- */
 function safeISO(value) {
   if (!value) return null
   if (value instanceof Date) {
     if (isNaN(value.getTime())) return null
     return value.toISOString()
   }
-  if (typeof value === 'string') {
-    const d = new Date(value)
-    if (isNaN(d.getTime())) return null
-    return d.toISOString()
-  }
-  if (typeof value === 'number') {
+  if (typeof value === 'string' || typeof value === 'number') {
     const d = new Date(value)
     if (isNaN(d.getTime())) return null
     return d.toISOString()
@@ -39,9 +27,6 @@ function safeISO(value) {
   return null
 }
 
-/**
- * Normalise un objet pour garantir un hash déterministe (clés triées).
- */
 export function normalizeObject(obj) {
   if (obj === null || obj === undefined) return null
   if (typeof obj !== 'object') return safeValue(obj)
@@ -71,26 +56,18 @@ export function hashObject(obj) {
   return sha256(JSON.stringify(normalized))
 }
 
-/**
- * Construit le payload canonique (uniquement les champs définis à la création)
- */
 export function buildAttestationPayload(attestation) {
   const student = attestation.student || {}
 
   return {
-    // ── Identifiants ──
     attestationNumber: safeValue(attestation.attestationNumber),
     verificationCode: safeValue(attestation.verificationCode),
-
-    // ── Étudiant ──
     studentId: safeValue(attestation.studentId),
     studentMatricule: safeValue(student.matricule),
     studentFirstName: safeValue(student.firstName),
     studentLastName: safeValue(student.lastName),
     studentDateOfBirth: safeISO(student.dateOfBirth),
     studentPlaceOfBirth: safeValue(student.placeOfBirth),
-
-    // ── Informations académiques ──
     academicYear: safeValue(attestation.academicYear),
     formation: safeValue(attestation.formation),
     level: safeValue(attestation.level),
@@ -100,12 +77,8 @@ export function buildAttestationPayload(attestation) {
     mention1: safeValue(attestation.mention1),
     parcours: safeValue(attestation.parcours),
     establishment: safeValue(attestation.establishment),
-
-    // ── Signataires ──
     directorName: safeValue(attestation.directorName),
     presidentName: safeValue(attestation.presidentName),
-
-    // ── Dates ──
     issueDate: safeISO(attestation.issueDate),
   }
 }
