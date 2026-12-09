@@ -22,6 +22,8 @@ export async function generateQRCodeDataURL(attestationNumber) {
 
   const verifyUrl = `${base}/${encodeURIComponent(attestationNumber)}`
 
+  console.log(`[CODE QR] Génération du QR pour: ${attestationNumber}`)
+  console.loglog(`[QR CODE] URL d'utilisation: ${verifyUrl}`)
   const dataUrl = await QRCode.toDataURL(verifyUrl, {
     margin: 1,
     width: 300,
