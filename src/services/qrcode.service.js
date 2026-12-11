@@ -2,14 +2,6 @@
 import QRCode from 'qrcode'
 import { env } from '../config/env.js'
 
-/**
- * Génère un QR code qui pointe vers l'URL HTTPS de vérification.
- *
- * Exemple:
- *   env.publicVerifyUrl = "https://ton-frontend.com/verify"
- *   attestationNumber   = "ATT-2026-000123"
- *   → verifyUrl = "https://ton-frontend.com/verify/ATT-2026-000123"
- */
 export async function generateQRCodeDataURL(attestationNumber) {
   // Sécurise: strip trailing slashes pour éviter // dans l'URL
   const base = (env.publicVerifyUrl || '').replace(/\/+$/, '')
@@ -21,6 +13,14 @@ export async function generateQRCodeDataURL(attestationNumber) {
   }
 
   const verifyUrl = `${base}/${encodeURIComponent(attestationNumber)}`
+  
+  // 🚨 NY DEBUG LOG IZAY (HO HITANAO AO AMIN'NY RENDER LOGS)
+  console.log("==========================================")
+  console.log("🔍 DEBUG QR CODE - ATTESTATION:", attestationNumber)
+  console.log("Valeur process.env.PUBLIC_VERIFY_URL :", process.env.PUBLIC_VERIFY_URL)
+  console.log("Valeur env.publicVerifyUrl           :", env.publicVerifyUrl)
+  console.log("URL FINALE DANS LE QR                :", verifyUrl)
+  console.log("==========================================")
 
   const dataUrl = await QRCode.toDataURL(verifyUrl, {
     margin: 1,
