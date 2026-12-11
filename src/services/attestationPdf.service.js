@@ -4,7 +4,7 @@ import path from 'path'
 import { prisma } from '../config/database.js'
 import { env } from '../config/env.js'
 import { savePDF } from './storage.service.js'
-import { generateQRCodeDataURL } from './qrcode.service.js' // ⚠️ Nampidirina ity
+import { generateQRCodeDataURL } from './qrcode.service.js'
 
 // ═══════════════════════════════════════════════════════════════
 // HELPERS
@@ -45,16 +45,19 @@ function groupAttestationsByLevel(attestations) {
 // ═══════════════════════════════════════════════════════════════
 
 export async function generateAttestationPDF(attestation, student, template) {
-  // ⚠️ Vahaolana: Hamorona QR Code vaovao mivantana avy amin'ny env
   let qrBuffer = null
+
   try {
+    console.log(`[PDF] ⚙️ Mamorona PDF ho an'ny: ${attestation.attestationNumber}`)
+    console.log(`[PDF] 🔗 URL ampiasaina: ${env.publicVerifyUrl}/${attestation.attestationNumber}`)
+    
     const { dataUrl } = await generateQRCodeDataURL(attestation.attestationNumber)
     const qrBase64 = dataUrl.replace(/^data:image\/\w+;base64,/, '')
     qrBuffer = Buffer.from(qrBase64, 'base64')
   } catch (error) {
-    console.error('Erreur lors de la génération du QR Code:', error)
-    // Fallback: Raha misy erreur, ampiasao ilay efa voatahiry tao amin'ny DB
+    console.error(`[PDF] ❌ Erreur génération QR Code:`, error.message)
     if (attestation.qrCodeData) {
+      console.log(`[PDF] ⚠️ Fallback: Mampiasa ilay QR taloha avy amin'ny DB`)
       const qrBase64 = attestation.qrCodeData.replace(/^data:image\/\w+;base64,/, '')
       qrBuffer = Buffer.from(qrBase64, 'base64')
     }
@@ -186,7 +189,6 @@ export async function generateAttestationPDF(attestation, student, template) {
         .font('Times-Italic')
         .text(`Mention : ${attestation.mention || 'Bien'}`, 80)
 
-      // ⚠️ Mampiasa ny qrBuffer vaovao noforonina teo ambony
       if (qrBuffer) {
         doc.image(qrBuffer, doc.page.width - 160, doc.page.height - 180, {
           width: 110,
