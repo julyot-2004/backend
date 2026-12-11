@@ -4,6 +4,7 @@ import path from 'path'
 import { prisma } from '../config/database.js'
 import { env } from '../config/env.js'
 import { savePDF } from './storage.service.js'
+import { generateQRCodeDataURL } from './qrcode.service.js' // ⚠️ Nampidirina ity
 
 // ═══════════════════════════════════════════════════════════════
 // HELPERS
@@ -40,10 +41,25 @@ function groupAttestationsByLevel(attestations) {
 }
 
 // ═══════════════════════════════════════════════════════════════
-// PDF INDIVIDUEL (efa misy)
+// PDF INDIVIDUEL
 // ═══════════════════════════════════════════════════════════════
 
 export async function generateAttestationPDF(attestation, student, template) {
+  // ⚠️ Vahaolana: Hamorona QR Code vaovao mivantana avy amin'ny env
+  let qrBuffer = null
+  try {
+    const { dataUrl } = await generateQRCodeDataURL(attestation.attestationNumber)
+    const qrBase64 = dataUrl.replace(/^data:image\/\w+;base64,/, '')
+    qrBuffer = Buffer.from(qrBase64, 'base64')
+  } catch (error) {
+    console.error('Erreur lors de la génération du QR Code:', error)
+    // Fallback: Raha misy erreur, ampiasao ilay efa voatahiry tao amin'ny DB
+    if (attestation.qrCodeData) {
+      const qrBase64 = attestation.qrCodeData.replace(/^data:image\/\w+;base64,/, '')
+      qrBuffer = Buffer.from(qrBase64, 'base64')
+    }
+  }
+
   return new Promise((resolve, reject) => {
     try {
       const doc = new PDFDocument({
@@ -170,9 +186,8 @@ export async function generateAttestationPDF(attestation, student, template) {
         .font('Times-Italic')
         .text(`Mention : ${attestation.mention || 'Bien'}`, 80)
 
-      if (attestation.qrCodeData) {
-        const qrBase64 = attestation.qrCodeData.replace(/^data:image\/\w+;base64,/, '')
-        const qrBuffer = Buffer.from(qrBase64, 'base64')
+      // ⚠️ Mampiasa ny qrBuffer vaovao noforonina teo ambony
+      if (qrBuffer) {
         doc.image(qrBuffer, doc.page.width - 160, doc.page.height - 180, {
           width: 110,
           height: 110,
@@ -304,10 +319,7 @@ function buildGroupedPdf(attestations, grouped, filters) {
       const MARGIN = 40
       const CONTENT_W = PAGE_W - MARGIN * 2
 
-      // ═══════════════════════════════════════════════════════════
       // PAGE 1 — COUVERTURE
-      // ═══════════════════════════════════════════════════════════
-
       doc.rect(0, 0, PAGE_W, PAGE_H).fill('#fdfbf6')
 
       doc
@@ -450,10 +462,7 @@ function buildGroupedPdf(attestations, grouped, filters) {
           width: PAGE_W,
         })
 
-      // ═══════════════════════════════════════════════════════════
       // PAGE 2 — TABLE DES MATIÈRES
-      // ═══════════════════════════════════════════════════════════
-
       doc.addPage()
       doc.rect(0, 0, PAGE_W, PAGE_H).fill('#fdfbf6')
       doc
@@ -539,10 +548,7 @@ function buildGroupedPdf(attestations, grouped, filters) {
         }
       })
 
-      // ═══════════════════════════════════════════════════════════
       // SECTIONS — UNE PAR NIVEAU
-      // ═══════════════════════════════════════════════════════════
-
       levels.forEach((level, groupIdx) => {
         doc.addPage()
         doc.rect(0, 0, PAGE_W, PAGE_H).fill('#fdfbf6')
@@ -739,10 +745,7 @@ function buildGroupedPdf(attestations, grouped, filters) {
         }
       })
 
-      // ═══════════════════════════════════════════════════════════
       // PAGE FINALE — RÉCAPITULATIF
-      // ═══════════════════════════════════════════════════════════
-
       doc.addPage()
       doc.rect(0, 0, PAGE_W, PAGE_H).fill('#fdfbf6')
       doc
@@ -859,10 +862,7 @@ function buildGroupedPdf(attestations, grouped, filters) {
           { align: 'center', width: PAGE_W }
         )
 
-      // ═══════════════════════════════════════════════════════════
-      // PIED DE PAGE (numérotation)
-      // ═══════════════════════════════════════════════════════════
-
+      // PIED DE PAGE
       const range = doc.bufferedPageRange()
       const totalPages = range.count
 
